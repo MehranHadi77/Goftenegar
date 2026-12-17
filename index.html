@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26232b">
+<title>گفته‌نگار</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-mic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 1 0-8 0v5a4 4 0 0 0 4 4Zm7-4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-2.08A7 7 0 0 0 19 11Z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 4.5v15l12-7.5z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+<symbol id="i-q" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-2.5-11.5a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2 1-1.2 1.8V15m0 2.6v.1"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Zm10-13 3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-4-9 3 3 5-6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.1"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path fill="currentColor" d="M10 7H6.5A2.5 2.5 0 0 0 4 9.5V13h4.5c0 2-1 3-3 3.5V19c3.5-.4 5.5-2.7 5.5-6.5V7Zm10 0h-3.5A2.5 2.5 0 0 0 14 9.5V13h4.5c0 2-1 3-3 3.5V19c3.5-.4 5.5-2.7 5.5-6.5V7Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="m2 9 10-5 10 5-10 5L2 9Zm4 2.2V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.8"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.6 3 5.2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4 5h11v8H8l-4 3V5Zm6 10v1h6l4 3V9h-4"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4 10v4h3l8 4V6L7 10H4Zm14-1.5a4 4 0 0 1 0 7"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm7.4-3.2c0-.5 0-.9-.1-1.3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.2-1.3L14.3 3h-4l-.4 2.3c-.8.3-1.5.7-2.2 1.3l-2.4-.9-2 3.4 2 1.6a7.7 7.7 0 0 0 0 2.6l-2 1.6 2 3.4 2.4-.9c.7.6 1.4 1 2.2 1.3l.4 2.3h4l.4-2.3c.8-.3 1.5-.7 2.2-1.3l2.4.9 2-3.4-2-1.6c.1-.4.1-.8.1-1.3Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 9h10v12H9zM5 15H4V3h11v1"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Zm7 12 .9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm9 3-4-4"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
+<symbol id="i-bat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 8h15v8H3zM21 11v2"/></symbol>
+<symbol id="i-ear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0M10 9a2 2 0 0 1 4 0"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-install" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M7 3h10v18H7zM12 7v7m-3-3 3 3 3-3"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" style="fill:var(--vel)"/><circle cx="20" cy="20" r="11.5" fill="none" style="stroke:var(--velMut)" stroke-width="1.4" stroke-dasharray="2 2.6"/><circle cx="20" cy="20" r="6" style="fill:var(--red)"/></symbol>
+</svg>
+
+<div class="lock hide" id="lock"><div class="box">
+<svg width="44" height="44" style="color:#a9a4b2"><use href="#i-lock"/></svg>
+<h2>گفته‌نگار قفل است</h2><p>رمز خود را وارد کنید.</p>
+<input type="password" inputmode="numeric" id="pinIn" autocomplete="off" aria-label="رمز">
+<button class="btn" id="pinGo">باز کردن</button>
+<button class="btn text" id="pinForgot">رمز را فراموش کرده‌ام</button>
+</div></div>
+
+<header class="top"><div class="in">
+<div class="brand"><svg><use href="#logo"/></svg>گفته‌نگار</div>
+<span class="pill" id="pill">آماده</span>
+<button class="ib hide" id="btnInstall" aria-label="نصب گفته‌نگار روی گوشی"><svg width="22" height="22"><use href="#i-install"/></svg></button>
+</div></header>
+
+<main>
+<!-- ============ RECORD ============ -->
+<section class="view" id="v-rec">
+<div class="alert hide" id="noSR"><b>این مرورگر تشخیص گفتار ندارد.</b> گفته‌نگار را در Google Chrome باز کنید.</div>
+<div class="alert hide" id="inapp"><b>گفته‌نگار داخل یک برنامهٔ دیگر باز شده است</b> و آنجا میکروفون کار نمی‌کند. از منوی ⋮ «باز کردن در Chrome» را بزنید.</div>
+<div class="alert hide" id="insecure"><b>مرورگر اجازهٔ میکروفون نمی‌دهد</b>، چون صفحه از حافظهٔ دستگاه باز شده است. آن را از لینک https باز کنید.</div>
+<div class="alert bad hide" id="resume"><b id="resumeT">جلسهٔ قبلی ناگهان بسته شد.</b> متن تا لحظهٔ قطع شدن ذخیره مانده است.<div class="row"><button class="btn red" id="btnResume">ادامهٔ همان جلسه</button><button class="btn ghost" id="btnResumeEnd">پایان و ذخیره</button></div></div>
+
+<div class="recgrid">
+<div class="stage velvet" id="stage">
+<div id="setup">
+<div class="modes" id="modes" role="group" aria-label="نوع جلسه"></div>
+<input class="vf titleIn" id="title" placeholder="عنوان جلسه" aria-label="عنوان جلسه">
+<div class="setrow"><select class="vf" id="folder" aria-label="پوشه"></select><button class="lang" id="btnLang" aria-label="زبان گفتگو">فا</button></div>
+<div id="peopleBox" class="hide">
+<div class="sub2"><span id="peopleLbl">حاضران</span><span id="peopleCnt"></span></div>
+<div class="chips" id="people"></div>
+<div class="addrow"><input class="vf" id="personIn" placeholder="نام و افزودن" aria-label="افزودن نام"><button class="add" id="personAdd" aria-label="افزودن"><svg width="20" height="20"><use href="#i-plus"/></svg></button></div>
+</div>
+<div id="agendaBox" class="hide">
+<div class="sub2"><span>دستور جلسه</span><span id="agCnt"></span></div>
+<ol class="aglist" id="agList"></ol>
+<div class="addrow"><input class="vf" id="agIn" placeholder="موضوع و افزودن" aria-label="افزودن موضوع"><button class="add" id="agAdd" aria-label="افزودن"><svg width="20" height="20"><use href="#i-plus"/></svg></button></div>
+</div>
+</div>
+
+<div class="ringwrap"><canvas id="ring" aria-hidden="true"></canvas><button class="recbtn" id="btnRec" aria-label="شروع ثبت"><svg width="44" height="44" id="recIcon"><use href="#i-mic"/></svg></button></div>
+<div class="timer" id="timer">۰۰:۰۰</div>
+<div class="rlabel" id="recLabel">برای شروع ثبت بزنید</div>
+<div id="liveCtl" class="hide">
+<div class="heard" id="heard" aria-live="polite"></div>
+<div class="spk hide" id="spk" role="group" aria-label="گوینده"></div>
+<div class="agbar hide" id="agBar"><div><b id="agNow"></b><small id="agTime"></small></div><button id="agNext">موضوع بعد</button></div>
+<div class="marks" id="marks"></div>
+<div class="ctl"><button id="btnPause"><svg width="18" height="18" id="pauseIcon"><use href="#i-pause"/></svg><span id="pauseTxt">مکث</span></button></div>
+</div>
+<div class="health">
+<span class="hc ok" id="hNet"><svg><use href="#i-wifi"/></svg><span>اینترنت وصل</span></span>
+<span class="hc hide" id="hBat"><svg><use href="#i-bat"/></svg><span></span></span>
+<span class="hc hide" id="hHeard"><svg><use href="#i-ear"/></svg><span></span></span>
+</div>
+</div>
+
+<div class="card livecol">
+<div class="lh"><h2>متن زنده</h2><span class="pill" id="livePill">خاموش</span><button class="fsb" id="fsDown" aria-label="متن کوچک‌تر">−</button><button class="fsb" id="fsUp" aria-label="متن بزرگ‌تر">+</button></div>
+<div class="book" id="book">
+<div class="empty" id="empty"><svg><use href="#i-mic"/></svg><b>هنوز چیزی ثبت نشده</b>دکمهٔ قرمز را بزنید؛ گفته‌ها همین‌جا نوشته می‌شوند. روی هر بند بزنید تا ویرایش یا علامت‌گذاری شود.</div>
+<div id="lt"></div>
+<button class="jump hide" id="btnJump">رفتن به آخر متن</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ LIBRARY ============ -->
+<section class="view hide" id="v-lib">
+<h1>جلسه‌ها</h1>
+<div class="libbar"><label class="search"><svg width="18" height="18" style="color:var(--mut)"><use href="#i-search"/></svg><input type="search" id="libQ" placeholder="جستجو در همهٔ جلسه‌ها" aria-label="جستجو"></label></div>
+<div class="fchips" id="fchips" role="group" aria-label="پوشه‌ها"></div>
+<div class="slist" id="libList"></div>
+<div class="empty hide" id="libEmpty"><svg><use href="#i-list"/></svg><b id="libEmptyT">هنوز جلسه‌ای ثبت نشده</b><span id="libEmptyS">اولین جلسه را از زبانهٔ «ثبت» شروع کنید.</span></div>
+</section>
+
+<!-- ============ SESSION ============ -->
+<section class="view hide" id="v-ses">
+<button class="back" id="sBack"><svg width="20" height="20"><use href="#i-back"/></svg>جلسه‌ها</button>
+<input class="sTitle" id="sTitle" aria-label="عنوان جلسه">
+<div class="smeta" id="sMeta"></div>
+<div class="sgrid">
+<div class="card"><div class="book full" id="sBook"></div><div class="row" style="justify-content:center"><button class="btn ghost hide" id="sMore">نمایش بندهای بیشتر</button></div></div>
+<div class="sside">
+<div class="card"><h3 class="sec">جمع‌بندی</h3><textarea class="fld" id="sSum" style="min-height:120px" placeholder="خلاصه یا جمع‌بندی جلسه؛ در ابتدای گزارش A4 می‌آید."></textarea><p class="hint">خودکار ذخیره می‌شود.</p></div>
+<div class="card" id="sActsCard"><h3 class="sec">اقدام‌ها</h3><table class="acts"><thead><tr><th>شرح</th><th>مسئول</th><th>مهلت</th></tr></thead><tbody id="sActs"></tbody></table></div>
+<div class="card"><h3 class="sec">خلاصه</h3><dl class="kv" id="sKv"></dl><div class="row" style="margin-top:10px" id="sBadges"></div></div>
+<div class="card hide" id="sAudioCard"><h3 class="sec">صدای جلسه</h3><audio id="sAudio" controls style="width:100%"></audio><div class="row" style="margin-top:8px"><button class="btn ghost" id="sAudioDl"><svg width="18" height="18"><use href="#i-down"/></svg>دانلود صدا</button></div></div>
+<div class="card"><h3 class="sec">گزارش A4</h3>
+<p class="hint" style="margin:0 0 10px">گزارش کامل و صفحه‌بندی‌شده با جلد، جدول‌ها، شمارهٔ صفحه و متن کامل.</p>
+<div class="exp">
+<button class="btn" id="sPdf"><svg width="18" height="18"><use href="#i-doc"/></svg>گزارش PDF</button>
+<button class="btn ghost" id="sDocx"><svg width="18" height="18"><use href="#i-down"/></svg>گزارش Word</button>
+</div>
+<p class="hint">PDF: در پنجرهٔ چاپ، مقصد را «Save as PDF» یا «ذخیره به‌صورت PDF» بگذارید.</p>
+<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center">محتوای گزارش</summary>
+<div class="opts">
+<label class="tg2"><span>صفحهٔ جلد جداگانه</span><input type="checkbox" class="sw" id="roCover"></label>
+<label class="tg2"><span>جمع‌بندی، فهرست‌ها و جدول‌ها</span><input type="checkbox" class="sw" id="roSums" checked></label>
+<label class="tg2"><span>متن کامل جلسه</span><input type="checkbox" class="sw" id="roFull" checked></label>
+<label class="tg2"><span>متن کامل از صفحهٔ تازه</span><input type="checkbox" class="sw" id="roFullNP"></label>
+<label class="tg2"><span>زمان هر بند</span><input type="checkbox" class="sw" id="roTimes" checked></label>
+<label class="tg2"><span>نام گوینده</span><input type="checkbox" class="sw" id="roSpk" checked></label>
+</div>
+<label class="f" for="roFont">قلم فایل Word</label><select class="fld" id="roFont"><option value="Tahoma">Tahoma (روی همهٔ ویندوزها)</option><option value="B Nazanin">B Nazanin</option><option value="Vazirmatn">Vazirmatn</option><option value="Arial">Arial</option></select>
+<p class="hint">اگر قلم انتخابی روی کامپیوتر نصب نباشد، Word قلم دیگری جایگزین می‌کند.</p>
+</details>
+</div>
+<div class="card"><h3 class="sec">خروجی‌های دیگر</h3>
+<div class="exp">
+<button class="btn ghost" id="sClaude"><svg width="18" height="18"><use href="#i-spark"/></svg><span id="sClaudeT">کپی برای ساختن جزوه با Claude</span></button>
+<button class="btn ghost" id="sTxt"><svg width="18" height="18"><use href="#i-down"/></svg>دانلود متن ساده</button>
+<button class="btn ghost" id="sCopy"><svg width="18" height="18"><use href="#i-copy"/></svg>کپی متن</button>
+</div>
+<p class="hint" id="sClaudeH">نتیجه‌ای را که از Claude گرفتید، در کادر «جمع‌بندی» بگذارید تا در ابتدای گزارش بیاید.</p>
+<label class="f" for="sFolder">پوشه</label><select class="fld" id="sFolder"></select>
+<label class="f" for="sMode">نوع جلسه</label><select class="fld" id="sMode"></select>
+<div class="row" style="margin-top:14px"><button class="btn text" id="sDel" style="color:var(--red)"><svg width="18" height="18"><use href="#i-trash"/></svg>حذف این جلسه</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="view hide" id="v-set">
+<h1>تنظیمات</h1>
+<div class="sets">
+<div class="card"><h2>پوشه‌ها</h2><p class="hint">هر پوشه واژه‌نامهٔ «اصلاح خودکار» خودش را دارد؛ مثلاً یکی برای هر درس یا پروژه.</p>
+<ul class="flist" id="flist"></ul><div class="row" style="margin-top:10px"><button class="btn ghost" id="fAdd"><svg width="18" height="18"><use href="#i-plus"/></svg>پوشهٔ جدید</button></div></div>
+
+<div class="card"><h2>ظاهر</h2>
+<label class="f" style="margin-top:6px">حالت</label><div class="seg" id="thMode" role="group" aria-label="حالت روشن یا تیره"><button data-v="auto">خودکار</button><button data-v="light">روشن</button><button data-v="dark">تیره</button></div>
+<label class="f">رنگ زمینه</label><div class="sw5" id="thPal" role="group" aria-label="رنگ زمینه"></div>
+<label class="f">رنگ اصلی</label><div class="sw5" id="thAcc" role="group" aria-label="رنگ اصلی"></div>
+</div>
+
+<div class="card"><h2>شنیدن</h2>
+<div class="g2">
+<div><label class="f" for="lang">زبان پیش‌فرض</label><select class="fld" id="lang"><option value="fa-IR">فارسی</option><option value="en-US">انگلیسی</option><option value="ar-SA">عربی</option></select></div>
+<div><label class="f" for="srMode">روش شنیدن</label><select class="fld" id="srMode"><option value="cont">پیوسته (پیشنهادی)</option><option value="single">جمله‌به‌جمله (اگر متن تکراری شد)</option></select></div>
+<div><label class="f" for="gapSec">بند تازه بعد از سکوت</label><select class="fld" id="gapSec"><option value="4">۴ ثانیه</option><option value="6" selected>۶ ثانیه</option><option value="10">۱۰ ثانیه</option></select></div>
+<div><label class="f" for="silWarn">هشدار سکوت طولانی</label><select class="fld" id="silWarn"><option value="60">بعد از ۱ دقیقه</option><option value="120" selected>بعد از ۲ دقیقه</option><option value="300">بعد از ۵ دقیقه</option><option value="0">خاموش</option></select></div>
+</div>
+<label class="tg2" style="margin-top:8px"><span>نقطه در پایان هر جمله</span><input type="checkbox" class="sw" id="punct"></label>
+</div>
+
+<div class="card"><h2>هنگام ثبت</h2>
+<label class="tg2"><span>صفحه روشن بماند<small>گفته‌نگار فقط وقتی روی صفحه است می‌شنود.</small></span><input type="checkbox" class="sw" id="keepAwake" checked></label>
+<label class="tg2"><span>پیش از پایان، تأیید بخواهد<small>جلوی پایان دادن اشتباهی را می‌گیرد.</small></span><input type="checkbox" class="sw" id="confirmStop" checked></label>
+<label class="tg2"><span>یادآوری اطلاع به حاضران<small>در جلسهٔ کاری و مصاحبه، پیش از شروع.</small></span><input type="checkbox" class="sw" id="consent" checked></label>
+<label class="tg2"><span>ذخیرهٔ فایل صدا<small>روی بعضی گوشی‌ها با تشخیص گفتار هم‌زمان کار نمی‌کند.</small></span><input type="checkbox" class="sw" id="saveAudio"></label>
+<label class="tg2"><span>لرزش کوتاه<small>هنگام علامت‌گذاری، قطع اینترنت و هشدارها.</small></span><input type="checkbox" class="sw" id="vib" checked></label>
+</div>
+
+<div class="card"><h2>حریم خصوصی</h2>
+<p class="hint">همهٔ جلسه‌ها فقط روی همین دستگاه ذخیره می‌شوند و به هیچ سروری فرستاده نمی‌شوند. فقط صدای زنده برای تبدیل به متن به سرویس گفتار گوگل می‌رود.</p>
+<div class="row" style="margin-top:12px"><button class="btn ghost" id="pinSet"><svg width="18" height="18"><use href="#i-lock"/></svg><span id="pinSetT">قفل با رمز</span></button><button class="btn text hide" id="pinOff">برداشتن قفل</button></div>
+<p class="hint">قفل جلوی دیدن جلسه‌ها را می‌گیرد، ولی اطلاعات را رمزگذاری نمی‌کند.</p>
+</div>
+
+<div class="card"><h2>پشتیبان‌گیری</h2><p class="hint">همهٔ جلسه‌ها و پوشه‌ها را در یک فایل بگیرید، یا روی دستگاه دیگری بازگردانید.</p>
+<div class="row" style="margin-top:12px"><button class="btn ghost" id="bkOut"><svg width="18" height="18"><use href="#i-down"/></svg>دریافت فایل پشتیبان</button><label class="btn ghost" for="bkIn"><svg width="18" height="18"><use href="#i-folder"/></svg>بازگردانی از فایل</label><input type="file" id="bkIn" accept=".json,application/json" class="hide"></div></div>
+
+<div class="card"><h2>میکروفون و عیب‌یابی</h2><p class="hint">اگر ثبت شروع نمی‌شود، علت دقیق را مرحله‌به‌مرحله پیدا می‌کند.</p><div class="row" style="margin-top:12px"><button class="btn ghost" id="btnDiag">شروع عیب‌یابی</button></div></div>
+
+<details class="card help"><summary>راهنما</summary>
+<h3>گفتگو روی همین گوشی پخش می‌شود؟</h3>
+<p>اندروید به صفحهٔ وب اجازه نمی‌دهد وقتی روی صفحه نیست از سرویس گفتار استفاده کند. از «تقسیم صفحه» استفاده کنید: دکمهٔ برنامه‌های اخیر ← نماد بالای کارت Chrome ← «تقسیم صفحه» ← برنامهٔ جلسه برای نیمهٔ دیگر.</p>
+<h3>بهترین دقت</h3>
+<ul><li>صدا را بلند و واضح پخش کنید و میکروفون را نزدیک بلندگو بگذارید؛ با هدفون کار نمی‌کند.</li><li>بهترین حالت: جلسه روی دستگاه دیگری پخش شود و این گوشی فقط گوش بدهد.</li><li>نام‌ها و اصطلاحاتی را که اشتباه نوشته می‌شوند در «اصلاح خودکار» پوشه بنویسید.</li><li>در جلسهٔ حضوری، گوشی را وسط میز بگذارید.</li></ul>
+<h3>روی کامپیوتر: صدای تمیز بدون بلندگو</h3>
+<p>ویندوز: تنظیمات صدا ← Recording ← Stereo Mix را فعال کنید (یا VB-Cable) و در Chrome همان را به‌عنوان میکروفون انتخاب کنید.</p>
+<h3>میان‌برهای صفحه‌کلید</h3>
+<p>فاصله: مکث و ادامه — ۱ تا ۴: نشانه‌ها — ← و →: موضوع بعد در دستور جلسه.</p>
+</details>
+
+<div class="card"><h2>بازنشانی</h2><div class="row" style="margin-top:8px"><button class="btn ghost" id="rsSet">بازگرداندن تنظیمات پیش‌فرض</button><button class="btn text" id="rsAll" style="color:var(--red)">پاک کردن همهٔ اطلاعات</button></div></div>
+<p class="hint" style="text-align:center">گفته‌نگار — نسخهٔ ۱.۱</p>
+</div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="بخش‌ها">
+<a href="#rec" id="tRec"><svg><use href="#i-mic"/></svg>ثبت<i class="dot hide" id="tDot"></i></a>
+<a href="#lib" id="tLib"><svg><use href="#i-list"/></svg>جلسه‌ها</a>
+<a href="#set" id="tSet"><svg><use href="#i-gear"/></svg>تنظیمات</a>
+</nav>
+
+<!-- dialogs -->
+<dialog id="dAsk"><div class="dh"><h2 id="askT"></h2><button class="ib" data-close aria-label="بستن"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+<div class="db"><p id="askB" style="margin:0"></p><div class="row" style="margin-top:16px"><button class="btn" id="askOk"></button><button class="btn ghost" data-close id="askNo">انصراف</button></div></div></dialog>
+
+<dialog id="dPara"><div class="dh"><h2>ویرایش بند</h2><button class="ib" data-close aria-label="بستن"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+<div class="db"><p class="hint" id="paraTime" style="margin:0 0 6px"></p>
+<textarea class="fld" id="paraText" style="min-height:140px"></textarea>
+<label class="f">نشانه</label><div class="tagpick" id="paraTags"></div>
+<div id="paraWhoBox"><label class="f" for="paraWho">گوینده</label><select class="fld" id="paraWho"></select></div>
+<div id="paraActBox" class="g2"><div><label class="f" for="paraOwner">مسئول</label><input class="fld" id="paraOwner" list="peopleList"></div><div><label class="f" for="paraDue">مهلت</label><input class="fld" id="paraDue" placeholder="مثلاً شنبهٔ آینده"></div></div>
+<div class="row" style="margin-top:16px"><button class="btn" id="paraSave">ذخیرهٔ تغییرات</button><button class="btn text" id="paraDel" style="color:var(--red)"><svg width="18" height="18"><use href="#i-trash"/></svg>حذف بند</button></div></div></dialog>
+<datalist id="peopleList"></datalist>
+
+<dialog id="dAct"><div class="dh"><h2>اقدام تازه</h2><button class="ib" data-close aria-label="بستن"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+<div class="db"><p class="hint" style="margin:0">ثبت ادامه دارد. اگر شرح را خالی بگذارید، جملهٔ بعدی جلسه شرح اقدام می‌شود.</p>
+<label class="f" for="actText">شرح</label><textarea class="fld" id="actText" style="min-height:80px" placeholder="مثلاً ارسال پیش‌فاکتور به مشتری"></textarea>
+<div class="g2"><div><label class="f" for="actOwner">مسئول</label><input class="fld" id="actOwner" list="peopleList"></div><div><label class="f" for="actDue">مهلت</label><input class="fld" id="actDue" placeholder="مثلاً تا پایان هفته"></div></div>
+<div class="row" style="margin-top:16px"><button class="btn" id="actSave">ثبت اقدام</button><button class="btn ghost" data-close>انصراف</button></div></div></dialog>
+
+<dialog id="dNote"><div class="dh"><h2>یادداشت من</h2><button class="ib" data-close aria-label="بستن"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+<div class="db"><p class="hint" style="margin:0">فرمول روی تخته، عدد، لینک یا توضیح خودتان. سر همین لحظه در متن قرار می‌گیرد.</p>
+<textarea class="fld" id="noteText" style="min-height:130px;margin-top:10px"></textarea>
+<div class="row" style="margin-top:16px"><button class="btn" id="noteSave">افزودن به متن</button><button class="btn ghost" data-close>انصراف</button></div></div></dialog>
+
+<dialog id="dFolder"><div class="dh"><h2 id="fT">پوشه</h2><button class="ib" data-close aria-label="بستن"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+<div class="db"><label class="f" for="fName" style="margin-top:0">نام پوشه</label><input class="fld" id="fName" placeholder="مثلاً درس سیستم‌عامل یا پروژهٔ BPMS">
+<label class="f" for="fFix">اصلاح خودکار (هر خط: غلط = درست)</label><textarea class="fld" id="fFix" style="min-height:130px" placeholder="راند رابین = Round Robin&#10;دکتر احمد = دکتر احمدی"></textarea>
+<p class="hint">شکل اشتباه سمت راست و شکل درست سمت چپ علامت =. روی جلسه‌های در حال ثبت این پوشه هم اعمال می‌شود.</p>
+<div class="row" style="margin-top:16px"><button class="btn" id="fSave">ذخیره</button><button class="btn text hide" id="fDel" style="color:var(--red)">حذف پوشه</button></div></div></dialog>
+
+<dialog id="dPin"><div class="dh"><h2>قفل با رمز</h2><button class="ib" data-close aria-label="بستن"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+<div class="db"><label class="f" for="pin1" style="margin-top:0">رمز (حداقل ۴ رقم)</label><input class="fld" type="password" inputmode="numeric" id="pin1" autocomplete="new-password">
+<label class="f" for="pin2">تکرار رمز</label><input class="fld" type="password" inputmode="numeric" id="pin2" autocomplete="new-password">
+<p class="hint">اگر رمز را فراموش کنید، تنها راه باز کردن، پاک کردن همهٔ اطلاعات است. پیش از آن فایل پشتیبان بگیرید.</p>
+<div class="row" style="margin-top:16px"><button class="btn" id="pinSave">فعال کردن قفل</button></div></div></dialog>
+
+<dialog id="dDiag"><div class="dh"><h2>عیب‌یابی میکروفون</h2><button class="ib" data-close aria-label="بستن"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+<div class="db"><p class="hint" style="margin:0">اگر مشکلی ماند، از این صفحه عکس بگیرید و بفرستید.</p><ul id="diagList"></ul><p class="hint" id="diagUA" style="font-size:11px;direction:ltr;text-align:left;word-break:break-all"></p><div class="row"><button class="btn" id="diagAgain">بررسی دوباره</button></div></div></dialog>
+
+<dialog id="dWel"><div class="wel"><svg width="48" height="48"><use href="#logo"/></svg><h2>گفته‌نگار</h2><p class="hint" style="margin:0;font-size:15px">گفته‌های کلاس و جلسه را هم‌زمان می‌نویسد؛ بدون کلید و ثبت‌نام. همه‌چیز روی همین دستگاه می‌ماند.</p>
+<div class="ml">
+<div><svg><use href="#i-cap"/></svg><span><b>کلاس درس</b><small>نکتهٔ مهم، سؤال، تکلیف ← جزوه</small></span></div>
+<div><svg><use href="#i-users"/></svg><span><b>جلسهٔ کاری</b><small>حاضران، دستور جلسه، تصمیم و اقدام ← صورت‌جلسه</small></span></div>
+<div><svg><use href="#i-chat"/></svg><span><b>مصاحبه و مشاوره</b><small>نکتهٔ کلیدی، نقل‌قول، پیگیری</small></span></div>
+<div><svg><use href="#i-mega"/></svg><span><b>سخنرانی و وبینار</b><small>نکته، منبع، پرسش</small></span></div>
+<div><svg><use href="#i-pen"/></svg><span><b>یادداشت آزاد</b><small>ایده و کار</small></span></div>
+</div>
+<p class="hint" style="margin:0 0 14px">گفته‌نگار فقط وقتی روی صفحه است می‌شنود. اگر جلسه روی همین گوشی پخش می‌شود، از «تقسیم صفحه» استفاده کنید.</p>
+<button class="btn red" data-close style="width:100%">شروع کنیم</button></div></dialog>
+
+<div class="toast off" id="toast" role="status"></div>
+<div id="printArea"></div><style id="pgCss"></style>
+<script src="app.js"></script>
+</body>
+</html>
