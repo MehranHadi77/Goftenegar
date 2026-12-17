@@ -178,7 +178,7 @@ function renderLive(){
   if(ps.length>MAXDOM)capDom();
   $('empty').classList.toggle('hide',!!ps.length);book.scrollTop=book.scrollHeight;
 }
-const now=()=>L.base+(R.t0?(Date.now()-R.t0)/1000:0);
+const now=()=>R.fileEl?R.fileEl.currentTime:L.base+(R.t0?(Date.now()-R.t0)/1000:0);
 function newPara(t,tag,text,extra){
   const r=Object.assign({t,text:text||'',tag:tag||'',who:R.who||''},extra||{});if(R.ag>=0)r.ag=R.ag;
   CUR.paras.push(r);const p=paraEl(r);lt.append(p);capDom();L.el=p;L.hasText=!!r.text;$('empty').classList.add('hide');return p;
@@ -196,7 +196,7 @@ function onFinal(text){
   const stick=nearBottom();ensurePara(now());
   const r=L.el._rec;r.text+=(r.text?' ':'')+text;
   if(L.int)L.int.remove();L.el._tx.append((L.hasText?' ':'')+text);if(L.int){L.int.textContent='';L.el._tx.append(L.int)}
-  L.hasText=true;$('heard').textContent=text;R.lastFinal=Date.now();if(stick)book.scrollTop=book.scrollHeight;saveCur();
+  L.hasText=true;$('heard').textContent=text;R.lastFinal=Date.now();R.gotFinal=true;if(stick)book.scrollTop=book.scrollHeight;saveCur();
 }
 function saveCur(now_){if(!CUR)return;clearTimeout(L.saveT);const go=()=>{CUR.dur=R.on?now():CUR.dur;CUR.updated=Date.now();DB.put('ses',CUR).catch(dbFail)};if(now_)go();else L.saveT=setTimeout(go,1200)}
 function applyFixesLive(){if(!CUR)return;CUR.paras.forEach(p=>{if(p.gap==null)p.text=fixText(p.text,CUR.folderId)});renderLive();saveCur()}
@@ -238,7 +238,7 @@ function srStart(){
   const done=new Map();let lastF='';const ev=()=>{R.lastEvt=Date.now()};ev();
   r.onaudiostart=ev;r.onspeechstart=()=>{ev();heardSound()};
   r.onstart=()=>{ev();R.fails=0;R.ever=true;status('live');srChip();if(!R.audioTried&&$('saveAudio').checked){R.audioTried=true;startAudio()}};
-  r.onresult=e=>{ev();R.net=0;R.lastResult=Date.now();R.soundFirst=0;R.err='';srChip();let it='';
+  r.onresult=e=>{ev();R.net=0;R.lastResult=Date.now();R.soundFirst=0;R.err='';srChip();$('srHelp').classList.add('hide');if(R.fixStage>=3)R.fixStage=2;let it='';
     for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i],t=x[0].transcript.trim();
       if(x.isFinal){if(done.get(i)===t)continue;done.set(i,t);let add=t;if(lastF&&add.startsWith(lastF))add=add.slice(lastF.length).trim();if(add){onFinal(add);lastF=t}}
       else it+=' '+x[0].transcript}
@@ -294,7 +294,7 @@ function startNew(){
   begin();
 }
 function begin(){
-  Object.assign(R,{contUsed:false,single:false,soundFirst:0,lastResult:Date.now(),fixStage:0,err:'',on:true,paused:false,net:0,ever:false,needTap:false,audioTried:false,fails:0,parts:null,lastFinal:Date.now(),batWarned:false,lastTick:Date.now(),lastEvt:Date.now()});
+  Object.assign(R,{gotFinal:false,contUsed:false,single:false,soundFirst:0,lastResult:Date.now(),fixStage:0,err:'',on:true,paused:false,net:0,ever:false,needTap:false,audioTried:false,fails:0,parts:null,lastFinal:Date.now(),batWarned:false,lastTick:Date.now(),lastEvt:Date.now()});
   status('start');LS.set('gn_running',String(CUR.id));$('resume').classList.add('hide');
   R.t0=Date.now();srStart();R.tick=setInterval(tick,500);
   if($('keepAwake').checked)wakeOn();
@@ -304,6 +304,7 @@ function stopAll(silent){
   if(!R.on)return;
   const r=R.sr;R.sr=null;R.on=false;R.needTap=false;R.paused=false;clearTimeout(R.restartT);try{r&&r.stop()}catch(e){}
   CUR.dur=now();L.base=CUR.dur;R.t0=0;stopAudio();clearInterval(R.tick);
+  if(R.fileEl){try{R.fileEl.pause()}catch(e){}R.fileEl.onpause=R.fileEl.onended=R.fileEl.ontimeupdate=null;R.fileEl=null;clearFile()}
   try{R.wake&&R.wake.release()}catch(e){}R.wake=null;LS.del('gn_running');setUI(false);draw();srChip();$('srHelp').classList.add('hide');
   const id=CUR.id;
   setTimeout(()=>{if(L.int&&L.int.textContent.trim()){const t=L.int.textContent;L.int.textContent='';R.on=false;onFinal(t)}$('heard').textContent='';
@@ -313,8 +314,8 @@ function stopAll(silent){
 }
 function setPause(p){
   if(!R.on)return;R.paused=p;
-  if(p){const r=R.sr;R.sr=null;try{r&&r.stop()}catch(e){}status('pause');addGap('مکث — ساعت '+clock())}
-  else{R.needTap=false;addGap('ادامه — ساعت '+clock());srStart()}
+  if(p){const r=R.sr;R.sr=null;try{r&&r.stop()}catch(e){}status('pause');if(R.fileEl){R.fileHold=true;R.fileEl.pause()}else addGap('مکث — ساعت '+clock())}
+  else{R.needTap=false;if(R.fileEl){R.fileHold=false;R.fileEl.play().catch(()=>{})}else addGap('ادامه — ساعت '+clock());srStart()}
   $('pauseTxt').textContent=p?'ادامه':'مکث';$('pauseIcon').innerHTML=p?'<use href="#i-play"/>':'<use href="#i-pause"/>';
   $('stage').classList.toggle('paused',p);$('recLabel').textContent=p?'در مکث؛ «ادامه» را بزنید':'در حال ثبت؛ برای پایان بزنید';
 }
@@ -355,6 +356,34 @@ function agMove(d){if(!R.on||!CUR.agenda.length)return;const n=R.ag+d;if(n<0)ret
   R.ag=n;addGap(CUR.agenda[n].t,'ag');renderAg();buzz(25)}
 $('agNext').onclick=()=>agMove(1);
 
+/* ---------- audio file → text (played aloud, recognizer listens) ---------- */
+let FILE=null;
+function prepFile(blob,name){
+  if(R.on)return toast('اول ثبت فعلی را تمام کنید.',1);
+  clearFile();FILE={blob,name:name||'فایل صوتی',url:URL.createObjectURL(blob)};
+  const a=new Audio();a.preload='metadata';a.src=FILE.url;
+  a.onloadedmetadata=()=>{if(FILE&&isFinite(a.duration))$('fDur').textContent=fa(fmt(a.duration))};
+  a.onerror=()=>{toast('این فایل در مرورگر پخش نمی‌شود. فایل MP3، M4A، WAV، OGG یا WEBM انتخاب کنید.',1);clearFile()};
+  FILE.el=a;$('fileName').textContent=FILE.name;$('fCur').textContent='۰۰:۰۰';$('fDur').textContent='';$('fBar').style.width='0';
+  $('fPanel').classList.remove('hide');$('recLabel').textContent='برای شروع تبدیل فایل بزنید';
+  if(!DRAFT.title){$('title').value=FILE.name.replace(/\.[^.]+$/,'');DRAFT.title=$('title').value;saveDraft()}
+  location.hash='rec';
+}
+function clearFile(){if(FILE&&FILE.url&&!R.fileEl)setTimeout(()=>URL.revokeObjectURL(FILE.url),60000);FILE=null;$('fPanel').classList.add('hide');if(!R.on)$('recLabel').textContent='برای شروع ثبت بزنید'}
+$('fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)prepFile(f,f.name)};
+$('fCancel').onclick=()=>{if(R.on&&R.fileEl){toast('برای توقف، دکمهٔ قرمز را بزنید.');return}clearFile()};
+function startFile(){
+  const F=FILE,a=F.el;R.fileEl=a;R.fileHold=false;
+  startNew();
+  CUR.source='file';CUR.fileName=F.name;DB.put('aud',F.blob,CUR.id).catch(dbFail);
+  a.currentTime=0;a.volume=1;
+  a.ontimeupdate=()=>{if(!isFinite(a.duration))return;$('fBar').style.width=(a.currentTime/a.duration*100).toFixed(1)+'%';$('fCur').textContent=fa(fmt(a.currentTime))};
+  a.onended=()=>{toast('پخش فایل تمام شد؛ چند ثانیه برای آخرین جمله صبر می‌کنم…');setTimeout(()=>{if(R.on&&R.fileEl===a)stopAll()},2500)};
+  a.onpause=()=>{if(!R.on||R.fileEl!==a||R.fileHold||a.ended||R.paused)return;
+    setTimeout(()=>{if(R.on&&R.fileEl===a&&a.paused&&!a.ended&&!R.paused)a.play().catch(()=>{setPause(true);toast('دستگاه پخش فایل را متوقف کرد؛ برای ادامه دکمهٔ «ادامه» را بزنید.',1)})},500)};
+  a.play().then(()=>{$('fPanel').classList.remove('hide');$('fHint').textContent='در حال پخش و نوشتن… صدای دستگاه را بلند نگه دارید و هدفون وصل نکنید.'}).catch(()=>{setPause(true);toast('پخش فایل شروع نشد؛ دکمهٔ «ادامه» را بزنید.',1)});
+}
+
 /* ring visual */
 function draw(){
   const cv=$('ring'),cx=cv.getContext('2d');let ph=0,buf=null;cancelAnimationFrame(R.raf);
@@ -383,6 +412,7 @@ $('btnRec').onclick=async()=>{
   if(R.on&&R.needTap){R.needTap=false;$('recLabel').textContent='در حال ثبت؛ برای پایان بزنید';srStart();return}
   if(R.on&&R.paused){setPause(false);return}
   if(R.on){if($('confirmStop').checked&&!await ask('پایان جلسه؟','ثبت متوقف می‌شود و جلسه در «جلسه‌ها» ذخیره می‌شود.','پایان و ذخیره',false,'ادامهٔ جلسه'))return;stopAll();return}
+  if(FILE){startFile();return}
   if(MODES[DRAFT.mode].consent&&$('consent').checked&&!await ask('پیش از شروع','به حاضران بگویید که گفتگو برای ثبت متن شنیده و ذخیره می‌شود.','اطلاع دادم، شروع کن'))return;
   startNew();
 };
@@ -390,9 +420,10 @@ $('btnPause').onclick=()=>setPause(!R.paused);
 
 /* ---------- health ---------- */
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){LS.set('gn_hid',String(Date.now()));if(!R.on)return;R.hiddenAt=now();const r=R.sr;R.sr=null;try{r&&r.stop()}catch(e){}if(!R.paused)status('hidden');saveCur(true);return}
+  if(document.hidden){LS.set('gn_hid',String(Date.now()));if(!R.on)return;if(R.fileEl&&!R.paused){R.fileHold=true;R.fileEl.pause()}R.hiddenAt=now();const r=R.sr;R.sr=null;try{r&&r.stop()}catch(e){}if(!R.paused)status('hidden');saveCur(true);return}
   maybeLock();if(!R.on)return;
-  const g=now()-R.hiddenAt;if(g>5&&!R.paused){addGap('گفته‌نگار '+ago(g)+' روی صفحه نبود؛ این بخش ثبت نشد');buzz(60)}
+  if(R.fileEl&&!R.paused){R.fileHold=false;R.fileEl.play().catch(()=>setPause(true))}
+  const g=R.fileEl?0:now()-R.hiddenAt;if(g>5&&!R.paused){addGap('گفته‌نگار '+ago(g)+' روی صفحه نبود؛ این بخش ثبت نشد');buzz(60)}
   if($('keepAwake').checked&&!R.wake)wakeOn();srStart();draw();
 });
 function netUI(){const on=navigator.onLine,c=$('hNet');c.className='hc '+(on?'ok':'bad');c.lastElementChild.textContent=on?'اینترنت وصل':'اینترنت قطع'}
@@ -410,10 +441,12 @@ function tick(){
   if(R.an&&!R.paused){const b=new Float32Array(R.an.fftSize);R.an.getFloatTimeDomainData(b);let s=0;for(let i=0;i<b.length;i+=4)s+=b[i]*b[i];if(Math.sqrt(s/(b.length/4))>0.02)heardSound()}
   if(!R.paused&&R.soundFirst&&t-R.soundFirst>12000&&t-R.lastResult>12000)autoFix();
   else if(!R.paused&&!R.single&&R.contUsed&&R.sr&&t-R.lastResult>20000&&navigator.onLine){R.single=true;R.fixStage=2;restartSR();toast('در ۲۰ ثانیه متنی نیامد؛ روش شنیدن به «جمله‌به‌جمله» تغییر کرد.',1)}
+  if(!R.paused&&R.sr&&navigator.onLine&&t-R.lastResult>60000&&R.fixStage<3){R.fixStage=3;$('srHelp').classList.remove('hide');buzz(150)}
   srChip();
   const h=$('hHeard'),since=(t-R.lastFinal)/1000,lim=+$('silWarn').value;
   if(R.paused){h.className='hc';h.lastElementChild.textContent='در مکث'}
   else if(lim&&since>lim){h.className='hc warn';h.lastElementChild.textContent=ago(since)+' است چیزی ثبت نشده'}
+  else if(!R.gotFinal){h.className='hc';h.lastElementChild.textContent='منتظر اولین جمله'}
   else{h.className='hc ok';h.lastElementChild.textContent=since<5?'در حال شنیدن':'آخرین جمله: '+ago(since)+' پیش'}
   if(!R.paused&&!R.needTap&&!document.hidden&&navigator.onLine){
     if(R.sr&&t-R.lastEvt>45000)restartSR();else if(!R.sr&&t-R.lastEvt>8000){R.lastEvt=t;srStart()}}
@@ -497,7 +530,7 @@ async function openSes(id){
   const sb=$('sBook');sb.innerHTML='';sShown=0;moreSes();
   renderSesSide(SES);
   $('sAudioCard').classList.add('hide');
-  DB.get('aud',SES.id).then(b=>{if(b&&VIEW==='ses'&&SES){$('sAudio').src=URL.createObjectURL(b);$('sAudioCard').classList.remove('hide');$('sAudioDl').onclick=()=>dl(b,'goftenegar_'+stamp(SES.start)+'.'+(/mp4/.test(b.type)?'m4a':'webm'))}}).catch(()=>{});
+  DB.get('aud',SES.id).then(b=>{if(b&&VIEW==='ses'&&SES){$('sAudio').src=URL.createObjectURL(b);$('sAudioCard').classList.remove('hide');$('sAudioDl').onclick=()=>dl(b,'goftenegar_'+stamp(SES.start)+'.'+(/mp4/.test(b.type)?'m4a':'webm'));const sTitle=SES.title,sMode=SES.mode,sFolder=SES.folderId;$('sReTx').onclick=()=>{DRAFT.mode=sMode;DRAFT.title=sTitle+' — تبدیل از صدا';DRAFT.folderId=sFolder;saveDraft();renderSetup();fillFolderSelects();prepFile(b,sTitle)}}}).catch(()=>{});
   if(QHL){const mk=sb.querySelector('mark');if(mk)setTimeout(()=>mk.scrollIntoView({block:'center'}),50);QHL=''}
 }
 function moreSes(){
@@ -774,7 +807,7 @@ function runDiag(){
       const buf=new Float32Array(an.fftSize);let pk=0;const t0=Date.now();
       await new Promise(rs=>{const f=()=>{an.getFloatTimeDomainData(buf);for(const v of buf)pk=Math.max(pk,Math.abs(v));Date.now()-t0<4000?setTimeout(f,50):rs()};f()});
       ms.getTracks().forEach(t=>t.stop());ac.close();mt.remove();
-      dItem(pk>0.01?'ok':'no',pk>0.01?'میکروفون صدا را می‌گیرد':'میکروفون باز شد ولی صدایی به آن نرسید',pk>0.01?(lab?'میکروفون: '+lab:''):'اگر هدفون یا هندزفری بلوتوث وصل است، آن را قطع کنید؛ برنامه‌ای که میکروفون را گرفته (برنامهٔ کلاس، تماس، ضبط صدا، دستیار صوتی) ببندید؛ و دوباره آزمون را اجرا کنید.'+(lab?' (میکروفون: '+lab+')':''));
+      dItem(pk>0.01?'ok':'no',pk>0.01?'میکروفون صدا را می‌گیرد':'میکروفون باز شد ولی صدایی به آن نرسید',pk>0.01?(lab?'میکروفون: '+lab:''):'اندروید وقتی برنامهٔ کلاس یا تماس (مثل vadana60) میکروفون را دارد، به بقیهٔ برنامه‌ها فقط سکوت می‌دهد؛ حتی اگر میکروفون خودتان در آن بسته باشد. آن برنامه را کامل ببندید (از فهرست برنامه‌های اخیر هم بیرون بکشید)، هدفون بلوتوث را قطع کنید و آزمون را دوباره اجرا کنید.'+(lab?' (میکروفون: '+lab+')':''));
     }catch(e){dItem('no','دسترسی مستقیم به میکروفون ممکن نشد ('+e.name+')',e.name==='NotAllowedError'?'تنظیمات گوشی ← برنامه‌ها ← Chrome ← مجوزها ← میکروفون.':e.name==='NotReadableError'?'برنامهٔ دیگری میکروفون را در اختیار دارد.':'')}
   })();
 }

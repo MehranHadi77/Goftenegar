@@ -81,6 +81,7 @@
 <div class="modes" id="modes" role="group" aria-label="نوع جلسه"></div>
 <input class="vf titleIn" id="title" placeholder="عنوان جلسه" aria-label="عنوان جلسه">
 <div class="setrow"><select class="vf" id="folder" aria-label="پوشه"></select><button class="lang" id="btnLang" aria-label="زبان گفتگو">فا</button></div>
+<label class="filebtn" for="fileIn"><svg width="18" height="18"><use href="#i-folder"/></svg>تبدیل یک فایل صوتی به متن</label><input type="file" id="fileIn" accept="audio/*,video/*" class="hide">
 <div id="peopleBox" class="hide">
 <div class="sub2"><span id="peopleLbl">حاضران</span><span id="peopleCnt"></span></div>
 <div class="chips" id="people"></div>
@@ -93,6 +94,11 @@
 </div>
 </div>
 
+<div class="fpanel hide" id="fPanel">
+<div class="fhead"><b id="fileName"></b><button class="fx" id="fCancel" aria-label="انصراف از فایل"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+<div class="fbar"><i id="fBar"></i></div><div class="ftime"><span id="fCur">۰۰:۰۰</span><span id="fDur"></span></div>
+<p class="fhint" id="fHint">گفته‌نگار فایل را از بلندگو پخش می‌کند و هم‌زمان می‌شنود و می‌نویسد؛ مثل یک جلسهٔ زنده. صدای دستگاه را بلند کنید و هدفون وصل نباشد. سپس دکمهٔ قرمز را بزنید.</p>
+</div>
 <div class="ringwrap"><canvas id="ring" aria-hidden="true"></canvas><button class="recbtn" id="btnRec" aria-label="شروع ثبت"><svg width="44" height="44" id="recIcon"><use href="#i-mic"/></svg></button></div>
 <div class="timer" id="timer">۰۰:۰۰</div>
 <div class="rlabel" id="recLabel">برای شروع ثبت بزنید</div>
@@ -103,7 +109,7 @@
 <div class="marks" id="marks"></div>
 <div class="ctl"><button id="btnPause"><svg width="18" height="18" id="pauseIcon"><use href="#i-pause"/></svg><span id="pauseTxt">مکث</span></button></div>
 </div>
-<div class="srhelp hide" id="srHelp"><b>صدا شنیده می‌شود ولی متنی برنمی‌گردد.</b> معمولاً یعنی سرور گفتار گوگل از اینترنت شما در دسترس نیست. VPN را روشن کنید؛ گفته‌نگار خودش دوباره وصل می‌شود. اگر درست نشد، بعد از پایان جلسه از «تنظیمات ← عیب‌یابی» آزمون را اجرا کنید.</div>
+<div class="srhelp hide" id="srHelp"><b>مدتی است متنی نوشته نشده.</b><span id="srHelpT">اگر در این مدت کسی صحبت کرده، علت معمولاً یکی از این‌هاست:</span><ol><li><b>برنامهٔ کلاس یا تماس روی همین گوشی باز است.</b> اندروید در این حالت میکروفون را فقط به آن برنامه می‌دهد و به گفته‌نگار سکوت می‌رسد؛ حتی اگر میکروفون خودتان را در آن بسته باشید. کلاس را روی دستگاه دیگری (کامپیوتر یا گوشی دوم) پخش کنید و این گوشی را کنار بلندگو بگذارید.</li><li><b>هدفون یا هندزفری بلوتوث وصل است.</b> آن را قطع کنید.</li><li><b>سرور گفتار گوگل در دسترس نیست.</b> VPN را روشن کنید؛ گفته‌نگار خودش دوباره وصل می‌شود.</li></ol></div>
 <div class="health">
 <span class="hc ok" id="hNet"><svg><use href="#i-wifi"/></svg><span>اینترنت وصل</span></span>
 <span class="hc hide" id="hBat"><svg><use href="#i-bat"/></svg><span></span></span>
@@ -143,7 +149,7 @@
 <div class="card"><h3 class="sec">جمع‌بندی</h3><textarea class="fld" id="sSum" style="min-height:120px" placeholder="خلاصه یا جمع‌بندی جلسه؛ در ابتدای گزارش A4 می‌آید."></textarea><p class="hint">خودکار ذخیره می‌شود.</p></div>
 <div class="card" id="sActsCard"><h3 class="sec">اقدام‌ها</h3><table class="acts"><thead><tr><th>شرح</th><th>مسئول</th><th>مهلت</th></tr></thead><tbody id="sActs"></tbody></table></div>
 <div class="card"><h3 class="sec">خلاصه</h3><dl class="kv" id="sKv"></dl><div class="row" style="margin-top:10px" id="sBadges"></div></div>
-<div class="card hide" id="sAudioCard"><h3 class="sec">صدای جلسه</h3><audio id="sAudio" controls style="width:100%"></audio><div class="row" style="margin-top:8px"><button class="btn ghost" id="sAudioDl"><svg width="18" height="18"><use href="#i-down"/></svg>دانلود صدا</button></div></div>
+<div class="card hide" id="sAudioCard"><h3 class="sec">صدای جلسه</h3><audio id="sAudio" controls style="width:100%"></audio><div class="row" style="margin-top:8px"><button class="btn ghost" id="sAudioDl"><svg width="18" height="18"><use href="#i-down"/></svg>دانلود صدا</button><button class="btn ghost" id="sReTx"><svg width="18" height="18"><use href="#i-mic"/></svg>تبدیل این صدا به متن</button></div></div>
 <div class="card"><h3 class="sec">گزارش A4</h3>
 <p class="hint" style="margin:0 0 10px">گزارش کامل و صفحه‌بندی‌شده با جلد، جدول‌ها، شمارهٔ صفحه و متن کامل.</p>
 <div class="exp">
@@ -228,12 +234,14 @@
 <ul><li>صدا را بلند و واضح پخش کنید و میکروفون را نزدیک بلندگو بگذارید؛ با هدفون کار نمی‌کند.</li><li>بهترین حالت: جلسه روی دستگاه دیگری پخش شود و این گوشی فقط گوش بدهد.</li><li>نام‌ها و اصطلاحاتی را که اشتباه نوشته می‌شوند در «اصلاح خودکار» پوشه بنویسید.</li><li>در جلسهٔ حضوری، گوشی را وسط میز بگذارید.</li></ul>
 <h3>روی کامپیوتر: صدای تمیز بدون بلندگو</h3>
 <p>ویندوز: تنظیمات صدا ← Recording ← Stereo Mix را فعال کنید (یا VB-Cable) و در Chrome همان را به‌عنوان میکروفون انتخاب کنید.</p>
+<h3>تبدیل فایل صوتی به متن</h3>
+<p>در زبانهٔ «ثبت»، «تبدیل یک فایل صوتی به متن» را بزنید. گفته‌نگار فایل را از بلندگو پخش می‌کند و همان‌طور که در جلسهٔ زنده گوش می‌دهد، می‌نویسد؛ پس فایل یک‌ساعته یک ساعت طول می‌کشد. بهترین نتیجه روی کامپیوتر است. روی گوشی، اگر پخش هنگام شروع گوش دادن قطع شد، فایل را روی دستگاه دیگری پخش کنید و در گفته‌نگار ثبت زنده را بزنید.</p>
 <h3>میان‌برهای صفحه‌کلید</h3>
 <p>فاصله: مکث و ادامه — ۱ تا ۴: نشانه‌ها — ← و →: موضوع بعد در دستور جلسه.</p>
 </details>
 
 <div class="card"><h2>بازنشانی</h2><div class="row" style="margin-top:8px"><button class="btn ghost" id="rsSet">بازگرداندن تنظیمات پیش‌فرض</button><button class="btn text" id="rsAll" style="color:var(--red)">پاک کردن همهٔ اطلاعات</button></div></div>
-<p class="hint" style="text-align:center">گفته‌نگار — نسخهٔ ۱.۴</p>
+<p class="hint" style="text-align:center">گفته‌نگار — نسخهٔ ۱.۵</p>
 </div>
 </section>
 </main>

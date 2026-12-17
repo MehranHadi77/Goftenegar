@@ -294,3 +294,12 @@ dialog::backdrop{background:rgba(18,16,22,.55);backdrop-filter:blur(3px)}
 
 .srhelp{margin-top:12px;padding:10px 14px;border-radius:var(--r2);background:rgba(236,74,92,.14);color:#ffd2d8;font-size:14px;line-height:1.9}
 .srhelp b{display:block;color:#fff}
+
+.filebtn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:44px;border-radius:var(--r2);border:1px dashed rgba(255,255,255,.22);color:var(--velMut);font-weight:700;font-size:14.5px;cursor:pointer}
+.fpanel{margin-top:12px;padding:12px 14px;border-radius:var(--r2);background:rgba(255,255,255,.06)}
+.fhead{display:flex;align-items:center;gap:8px}.fhead b{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx{width:34px;height:34px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:var(--velInk);display:grid;place-items:center}
+.fbar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}.fbar i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.ftime{display:flex;justify-content:space-between;direction:ltr;font-size:12.5px;color:var(--velMut);margin-top:4px;font-variant-numeric:tabular-nums}
+.fhint{margin:8px 0 0;font-size:13.5px;color:var(--velMut);line-height:1.9}
+.srhelp ol{margin:6px 0 0;padding-inline-start:20px}.srhelp li{margin-bottom:4px}.srhelp li b{display:inline;color:#fff}
