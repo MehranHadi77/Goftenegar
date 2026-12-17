@@ -53,9 +53,11 @@ const TAG_BY_LABEL=Object.fromEntries(Object.entries(TAGS).map(([k,v])=>[v[0],k]
 /* ---------- settings ---------- */
 const S_TXT=['lang','srMode','gapSec','silWarn'],S_CHK=['punct','keepAwake','confirmStop','consent','saveAudio','vib'];
 const DEF={};S_TXT.forEach(i=>DEF[i]=$(i).value);S_CHK.forEach(i=>DEF[i]=$(i).checked);DEF.saveAudio=false;
+if(!LS.get('gn_v14')){LS.del('gn_srMode');LS.set('gn_v14','1')}
 S_TXT.forEach(i=>{const v=LS.get('gn_'+i);if(v!==null)$(i).value=v;$(i).addEventListener('change',()=>LS.set('gn_'+i,$(i).value))});
 if(!LS.get('gn_v12')){LS.del('gn_saveAudio');LS.set('gn_v12','1')}
 S_CHK.forEach(i=>{const v=LS.get('gn_'+i);$(i).checked=v!==null?v==='1':DEF[i];$(i).addEventListener('change',()=>LS.set('gn_'+i,$(i).checked?'1':'0'))});
+if(isAndroid){$('saveAudio').checked=false;$('saveAudio').disabled=true}
 $('rsSet').onclick=async()=>{if(!await ask('بازگرداندن تنظیمات','تنظیمات به حالت اول برمی‌گردد. جلسه‌ها و پوشه‌ها دست نمی‌خورند.','بازگرداندن'))return;
   S_TXT.forEach(i=>{LS.del('gn_'+i);$(i).value=DEF[i]});S_CHK.forEach(i=>{LS.del('gn_'+i);$(i).checked=DEF[i]});toast('تنظیمات به حالت پیش‌فرض برگشت.')};
 
@@ -232,7 +234,7 @@ const status=s=>{const p=ST[s];pill($('livePill'),p[0],p[1]);if(R.on)pill($('pil
 function srStart(){
   if(!R.on||R.paused||R.needTap||document.hidden||R.sr)return;
   if(!navigator.onLine){status('offline');return}
-  const r=new SR();r.lang=CUR.lang;r.continuous=$('srMode').value==='cont'&&!R.single;r.interimResults=true;r.maxAlternatives=1;
+  const r=new SR();r.lang=CUR.lang;const sm=$('srMode').value;R.contUsed=(sm==='cont'||(sm==='auto'&&!isAndroid))&&!R.single;r.continuous=R.contUsed;r.interimResults=true;r.maxAlternatives=1;
   const done=new Map();let lastF='';const ev=()=>{R.lastEvt=Date.now()};ev();
   r.onaudiostart=ev;r.onspeechstart=()=>{ev();heardSound()};
   r.onstart=()=>{ev();R.fails=0;R.ever=true;status('live');srChip();if(!R.audioTried&&$('saveAudio').checked){R.audioTried=true;startAudio()}};
@@ -259,17 +261,18 @@ function heardSound(){if(!R.soundFirst&&R.on&&!R.paused)R.soundFirst=Date.now()}
 function srChip(){const c=$('hSR');if(!R.on){c.classList.add('hide');return}c.classList.remove('hide');const s=c.lastElementChild;
   if(R.err==='network'||R.net>=2){c.className='hc bad';s.textContent='تبدیل به متن: سرور گوگل در دسترس نیست'}
   else if(R.err&&R.err!=='no-speech'){c.className='hc bad';s.textContent='تبدیل به متن: خطا ('+R.err+')'}
-  else if(R.sr){c.className='hc ok';s.textContent='تبدیل به متن: فعال'+(R.single?' (جمله‌به‌جمله)':'')}
+  else if(R.sr){c.className='hc ok';s.textContent='تبدیل به متن: فعال — '+({'fa-IR':'فارسی','en-US':'انگلیسی','ar-SA':'عربی'}[CUR.lang]||CUR.lang)+(R.contUsed?'، پیوسته':'، جمله‌به‌جمله')}
   else{c.className='hc warn';s.textContent='تبدیل به متن: در حال اتصال'}}
 function autoFix(){
   R.soundFirst=0;
   if(R.stream){stopAudio();$('saveAudio').checked=false;LS.set('gn_saveAudio','0');R.fixStage=1;buzz([60,40,60]);
     toast('صدا شنیده می‌شد ولی متنی نمی‌آمد؛ ضبط فایل صدا میکروفون را گرفته بود. ضبط فایل صدا خاموش شد تا متن نوشته شود.',1);restartSR();return}
-  if(!R.single&&$('srMode').value==='cont'){R.single=true;R.fixStage=2;toast('روش شنیدن برای این جلسه به «جمله‌به‌جمله» تغییر کرد تا متن برگردد.',1);restartSR();return}
+  if(!R.single&&R.contUsed){R.single=true;R.fixStage=2;toast('روش شنیدن برای این جلسه به «جمله‌به‌جمله» تغییر کرد تا متن برگردد.',1);restartSR();return}
   if(R.fixStage<3){R.fixStage=3;buzz(200);$('srHelp').classList.remove('hide')}
 }
 function restartSR(){const r=R.sr;R.sr=null;try{r&&r.abort()}catch(e){}clearTimeout(R.restartT);R.restartT=setTimeout(srStart,150)}
 async function startAudio(){
+  if(isAndroid)return;
   try{const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});R.stream=ms;
     const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
     const rec=new MediaRecorder(ms,mt?{mimeType:mt,audioBitsPerSecond:64000}:{}),parts=R.parts||(R.parts=[]),type=(rec.mimeType||mt||'audio/webm').split(';')[0],id=CUR.id;
@@ -291,7 +294,7 @@ function startNew(){
   begin();
 }
 function begin(){
-  Object.assign(R,{single:false,soundFirst:0,lastResult:Date.now(),fixStage:0,err:'',on:true,paused:false,net:0,ever:false,needTap:false,audioTried:false,fails:0,parts:null,lastFinal:Date.now(),batWarned:false,lastTick:Date.now(),lastEvt:Date.now()});
+  Object.assign(R,{contUsed:false,single:false,soundFirst:0,lastResult:Date.now(),fixStage:0,err:'',on:true,paused:false,net:0,ever:false,needTap:false,audioTried:false,fails:0,parts:null,lastFinal:Date.now(),batWarned:false,lastTick:Date.now(),lastEvt:Date.now()});
   status('start');LS.set('gn_running',String(CUR.id));$('resume').classList.add('hide');
   R.t0=Date.now();srStart();R.tick=setInterval(tick,500);
   if($('keepAwake').checked)wakeOn();
@@ -406,6 +409,7 @@ function tick(){
   if(!R.paused&&R.ag>=0&&CUR.agenda[R.ag]){CUR.agenda[R.ag].spent+=dt;$('agTime').textContent='زمان صرف‌شده: '+fa(fmt(CUR.agenda[R.ag].spent))}
   if(R.an&&!R.paused){const b=new Float32Array(R.an.fftSize);R.an.getFloatTimeDomainData(b);let s=0;for(let i=0;i<b.length;i+=4)s+=b[i]*b[i];if(Math.sqrt(s/(b.length/4))>0.02)heardSound()}
   if(!R.paused&&R.soundFirst&&t-R.soundFirst>12000&&t-R.lastResult>12000)autoFix();
+  else if(!R.paused&&!R.single&&R.contUsed&&R.sr&&t-R.lastResult>20000&&navigator.onLine){R.single=true;R.fixStage=2;restartSR();toast('در ۲۰ ثانیه متنی نیامد؛ روش شنیدن به «جمله‌به‌جمله» تغییر کرد.',1)}
   srChip();
   const h=$('hHeard'),since=(t-R.lastFinal)/1000,lim=+$('silWarn').value;
   if(R.paused){h.className='hc';h.lastElementChild.textContent='در مکث'}
@@ -766,10 +770,11 @@ function runDiag(){
     else{const tip={'not-allowed':'مطمئن شوید صفحه در خود Chrome و با لینک https باز شده و مجوز میکروفون سایت «اجازه» است.','service-not-allowed':'برنامهٔ «Google» را نصب یا به‌روز و فعال کنید؛ در تنظیمات گوشی ← زبان و ورودی ← تشخیص گفتار، سرویس گوگل را انتخاب کنید. اگر درست است، با VPN امتحان کنید.','language-not-supported':'در برنامهٔ Google ← تنظیمات ← صدا، زبان فارسی را اضافه کنید.','network':'سرور گفتار گوگل در دسترس نیست؛ با VPN امتحان کنید.','audio-capture':'برنامهٔ دیگری میکروفون را گرفته است.','timeout':'موتور گفتار پاسخی نداد؛ صفحه را دوباره باز کنید.','no-result':'موتور روشن شد ولی متنی برنگشت. یا صدایتان به میکروفون نرسید (نزدیک‌تر و بلندتر بگویید)، یا ارتباط با سرور گفتار گوگل برقرار نیست؛ با VPN دوباره امتحان کنید. همچنین برنامهٔ «Google» را به‌روز کنید.'}[r.err]||'';
       dItem('no',(r.started?'موتور گفتار روشن شد ولی تبدیل به متن انجام نشد (':'موتور گفتار شروع نشد (')+(ERR[r.err]||r.err)+')',tip+' [کد: '+r.err+']')}
     try{const ms=await navigator.mediaDevices.getUserMedia({audio:true}),ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();ac.createMediaStreamSource(ms).connect(an);
+      const lab=ms.getAudioTracks()[0]?.label||'';const mt=dItem('mid','آزمون میکروفون: اکنون ۴ ثانیه بلند صحبت کنید…',lab?'میکروفون: '+lab:'');
       const buf=new Float32Array(an.fftSize);let pk=0;const t0=Date.now();
-      await new Promise(rs=>{const f=()=>{an.getFloatTimeDomainData(buf);for(const v of buf)pk=Math.max(pk,Math.abs(v));Date.now()-t0<1500?setTimeout(f,50):rs()};f()});
-      ms.getTracks().forEach(t=>t.stop());ac.close();
-      dItem(pk>0.003?'ok':'mid',pk>0.003?'میکروفون صدا را می‌گیرد':'میکروفون باز شد ولی صدایی نگرفت',pk>0.003?'':'ممکن است برنامهٔ دیگری میکروفون را گرفته باشد.');
+      await new Promise(rs=>{const f=()=>{an.getFloatTimeDomainData(buf);for(const v of buf)pk=Math.max(pk,Math.abs(v));Date.now()-t0<4000?setTimeout(f,50):rs()};f()});
+      ms.getTracks().forEach(t=>t.stop());ac.close();mt.remove();
+      dItem(pk>0.01?'ok':'no',pk>0.01?'میکروفون صدا را می‌گیرد':'میکروفون باز شد ولی صدایی به آن نرسید',pk>0.01?(lab?'میکروفون: '+lab:''):'اگر هدفون یا هندزفری بلوتوث وصل است، آن را قطع کنید؛ برنامه‌ای که میکروفون را گرفته (برنامهٔ کلاس، تماس، ضبط صدا، دستیار صوتی) ببندید؛ و دوباره آزمون را اجرا کنید.'+(lab?' (میکروفون: '+lab+')':''));
     }catch(e){dItem('no','دسترسی مستقیم به میکروفون ممکن نشد ('+e.name+')',e.name==='NotAllowedError'?'تنظیمات گوشی ← برنامه‌ها ← Chrome ← مجوزها ← میکروفون.':e.name==='NotReadableError'?'برنامهٔ دیگری میکروفون را در اختیار دارد.':'')}
   })();
 }
