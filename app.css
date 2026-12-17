@@ -291,3 +291,6 @@ dialog::backdrop{background:rgba(18,16,22,.55);backdrop-filter:blur(3px)}
   #printArea{display:block!important}
   @page{size:A4;margin:20mm 17mm 20mm 17mm}
 }
+
+.srhelp{margin-top:12px;padding:10px 14px;border-radius:var(--r2);background:rgba(236,74,92,.14);color:#ffd2d8;font-size:14px;line-height:1.9}
+.srhelp b{display:block;color:#fff}

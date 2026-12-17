@@ -103,10 +103,12 @@
 <div class="marks" id="marks"></div>
 <div class="ctl"><button id="btnPause"><svg width="18" height="18" id="pauseIcon"><use href="#i-pause"/></svg><span id="pauseTxt">مکث</span></button></div>
 </div>
+<div class="srhelp hide" id="srHelp"><b>صدا شنیده می‌شود ولی متنی برنمی‌گردد.</b> معمولاً یعنی سرور گفتار گوگل از اینترنت شما در دسترس نیست. VPN را روشن کنید؛ گفته‌نگار خودش دوباره وصل می‌شود. اگر درست نشد، بعد از پایان جلسه از «تنظیمات ← عیب‌یابی» آزمون را اجرا کنید.</div>
 <div class="health">
 <span class="hc ok" id="hNet"><svg><use href="#i-wifi"/></svg><span>اینترنت وصل</span></span>
 <span class="hc hide" id="hBat"><svg><use href="#i-bat"/></svg><span></span></span>
 <span class="hc hide" id="hHeard"><svg><use href="#i-ear"/></svg><span></span></span>
+<span class="hc hide" id="hSR"><svg><use href="#i-doc"/></svg><span></span></span>
 </div>
 </div>
 
@@ -204,7 +206,7 @@
 <label class="tg2"><span>صفحه روشن بماند<small>گفته‌نگار فقط وقتی روی صفحه است می‌شنود.</small></span><input type="checkbox" class="sw" id="keepAwake" checked></label>
 <label class="tg2"><span>پیش از پایان، تأیید بخواهد<small>جلوی پایان دادن اشتباهی را می‌گیرد.</small></span><input type="checkbox" class="sw" id="confirmStop" checked></label>
 <label class="tg2"><span>یادآوری اطلاع به حاضران<small>در جلسهٔ کاری و مصاحبه، پیش از شروع.</small></span><input type="checkbox" class="sw" id="consent" checked></label>
-<label class="tg2"><span>ذخیرهٔ فایل صدا<small>روی بعضی گوشی‌ها با تشخیص گفتار هم‌زمان کار نمی‌کند.</small></span><input type="checkbox" class="sw" id="saveAudio"></label>
+<label class="tg2"><span>ذخیرهٔ فایل صدا<small>روی بسیاری از گوشی‌ها جلوی تبدیل به متن را می‌گیرد؛ اگر متن نیامد، خودکار خاموش می‌شود.</small></span><input type="checkbox" class="sw" id="saveAudio"></label>
 <label class="tg2"><span>لرزش کوتاه<small>هنگام علامت‌گذاری، قطع اینترنت و هشدارها.</small></span><input type="checkbox" class="sw" id="vib" checked></label>
 </div>
 
@@ -231,7 +233,7 @@
 </details>
 
 <div class="card"><h2>بازنشانی</h2><div class="row" style="margin-top:8px"><button class="btn ghost" id="rsSet">بازگرداندن تنظیمات پیش‌فرض</button><button class="btn text" id="rsAll" style="color:var(--red)">پاک کردن همهٔ اطلاعات</button></div></div>
-<p class="hint" style="text-align:center">گفته‌نگار — نسخهٔ ۱.۱</p>
+<p class="hint" style="text-align:center">گفته‌نگار — نسخهٔ ۱.۲</p>
 </div>
 </section>
 </main>
