@@ -109,7 +109,7 @@
 <div class="marks" id="marks"></div>
 <div class="ctl"><button id="btnPause"><svg width="18" height="18" id="pauseIcon"><use href="#i-pause"/></svg><span id="pauseTxt">مکث</span></button></div>
 </div>
-<div class="srhelp hide" id="srHelp"><b>مدتی است متنی نوشته نشده.</b><span id="srHelpT">اگر در این مدت کسی صحبت کرده، علت معمولاً یکی از این‌هاست:</span><ol><li><b>برنامهٔ کلاس یا تماس روی همین گوشی باز است.</b> اندروید در این حالت میکروفون را فقط به آن برنامه می‌دهد و به گفته‌نگار سکوت می‌رسد؛ حتی اگر میکروفون خودتان را در آن بسته باشید. کلاس را روی دستگاه دیگری (کامپیوتر یا گوشی دوم) پخش کنید و این گوشی را کنار بلندگو بگذارید.</li><li><b>هدفون یا هندزفری بلوتوث وصل است.</b> آن را قطع کنید.</li><li><b>سرور گفتار گوگل در دسترس نیست.</b> VPN را روشن کنید؛ گفته‌نگار خودش دوباره وصل می‌شود.</li></ol></div>
+<div class="srhelp hide" id="srHelp"><b>مدتی است متنی نوشته نشده.</b><span id="srHelpT">اگر در این مدت کسی صحبت کرده، علت معمولاً یکی از این‌هاست:</span><ol id="srHelpL"><li><b>برنامهٔ کلاس یا تماس روی همین گوشی باز است.</b> اندروید در این حالت میکروفون را فقط به آن برنامه می‌دهد و به گفته‌نگار سکوت می‌رسد؛ حتی اگر میکروفون خودتان را در آن بسته باشید. کلاس را روی دستگاه دیگری (کامپیوتر یا گوشی دوم) پخش کنید و این گوشی را کنار بلندگو بگذارید.</li><li><b>هدفون یا هندزفری بلوتوث وصل است.</b> آن را قطع کنید.</li><li><b>سرور گفتار گوگل در دسترس نیست.</b> VPN را روشن کنید؛ گفته‌نگار خودش دوباره وصل می‌شود.</li></ol></div>
 <div class="health">
 <span class="hc ok" id="hNet"><svg><use href="#i-wifi"/></svg><span>اینترنت وصل</span></span>
 <span class="hc hide" id="hBat"><svg><use href="#i-bat"/></svg><span></span></span>
@@ -241,7 +241,7 @@
 </details>
 
 <div class="card"><h2>بازنشانی</h2><div class="row" style="margin-top:8px"><button class="btn ghost" id="rsSet">بازگرداندن تنظیمات پیش‌فرض</button><button class="btn text" id="rsAll" style="color:var(--red)">پاک کردن همهٔ اطلاعات</button></div></div>
-<p class="hint" style="text-align:center">گفته‌نگار — نسخهٔ ۱.۵</p>
+<p class="hint" style="text-align:center"><span id="verTxt">گفته‌نگار — نسخهٔ ۱.۶</span></p>
 </div>
 </section>
 </main>
@@ -289,7 +289,7 @@
 <div class="row" style="margin-top:16px"><button class="btn" id="pinSave">فعال کردن قفل</button></div></div></dialog>
 
 <dialog id="dDiag"><div class="dh"><h2>عیب‌یابی میکروفون</h2><button class="ib" data-close aria-label="بستن"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
-<div class="db"><p class="hint" style="margin:0">اگر مشکلی ماند، از این صفحه عکس بگیرید و بفرستید.</p><ul id="diagList"></ul><p class="hint" id="diagUA" style="font-size:11px;direction:ltr;text-align:left;word-break:break-all"></p><div class="row"><button class="btn" id="diagAgain">بررسی دوباره</button></div></div></dialog>
+<div class="db"><p class="hint" style="margin:0">اگر مشکلی ماند، از این صفحه عکس بگیرید و بفرستید.</p><ul id="diagList"></ul><p class="hint" id="diagUA" style="font-size:11px;direction:ltr;text-align:left;word-break:break-all"></p><div class="row"><button class="btn" id="diagAgain">بررسی دوباره</button><button class="btn ghost" id="diagCopy"><svg width="18" height="18"><use href="#i-copy"/></svg>کپی گزارش فنی</button></div><p class="hint">«کپی گزارش فنی» همهٔ رویدادهای موتور گفتار (در ضبط‌ها و آزمون‌ها) را کپی می‌کند تا برای بررسی بفرستید.</p></div></dialog>
 
 <dialog id="dWel"><div class="wel"><svg width="48" height="48"><use href="#logo"/></svg><h2>گفته‌نگار</h2><p class="hint" style="margin:0;font-size:15px">گفته‌های کلاس و جلسه را هم‌زمان می‌نویسد؛ بدون کلید و ثبت‌نام. همه‌چیز روی همین دستگاه می‌ماند.</p>
 <div class="ml">

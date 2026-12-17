@@ -225,6 +225,11 @@ $('paraDel').onclick=async()=>{if(!EDIT)return;const {ses,p}=EDIT;$('dPara').clo
   if(ses===CUR&&!CUR.paras.length)$('empty').classList.remove('hide')};
 lt.addEventListener('click',e=>{const p=e.target.closest('.pp');if(p&&p._rec&&CUR)openPara(CUR,p)});
 
+/* ---------- engine event log (technical report) ---------- */
+const LOG=[];const T0=Date.now();
+function lg(ev,d){LOG.push([((Date.now()-T0)/1000).toFixed(1),ev,d||'']);if(LOG.length>400)LOG.splice(0,100)}
+function logText(){return 'گزارش فنی گفته‌نگار '+($('verTxt')?.textContent||'')+'\n'+UA+'\nزبان: '+curLang()+' | روش: '+$('srMode').value+' | آنلاین: '+navigator.onLine+'\n'+LOG.map(x=>x.join(' ')).join('\n')}
+
 /* ---------- speech engine ---------- */
 const R={on:false,paused:false,sr:null,t0:0,tick:0,raf:0,wake:null,net:0,restartT:0,stream:null,rec:null,ac:null,an:null,parts:null,hiddenAt:0,offAt:0,
   ever:false,needTap:false,audioTried:false,fails:0,lastEvt:0,lastFinal:0,batWarned:false,who:'',ag:-1,lastTick:0,lastSave:0};
@@ -236,15 +241,17 @@ function srStart(){
   if(!navigator.onLine){status('offline');return}
   const r=new SR();r.lang=CUR.lang;const sm=$('srMode').value;R.contUsed=(sm==='cont'||(sm==='auto'&&!isAndroid))&&!R.single;r.continuous=R.contUsed;r.interimResults=true;r.maxAlternatives=1;
   const done=new Map();let lastF='';const ev=()=>{R.lastEvt=Date.now()};ev();
-  r.onaudiostart=ev;r.onspeechstart=()=>{ev();heardSound()};
-  r.onstart=()=>{ev();R.fails=0;R.ever=true;status('live');srChip();if(!R.audioTried&&$('saveAudio').checked){R.audioTried=true;startAudio()}};
-  r.onresult=e=>{ev();R.net=0;R.lastResult=Date.now();R.soundFirst=0;R.err='';srChip();$('srHelp').classList.add('hide');if(R.fixStage>=3)R.fixStage=2;let it='';
+  lg('start',r.lang+(r.continuous?' پیوسته':' جمله‌ای'));
+  r.onaudiostart=()=>{ev();lg('audiostart')};r.onsoundstart=()=>{lg('soundstart');R.soundSeen=true};r.onspeechstart=()=>{ev();lg('speechstart');R.soundSeen=true;heardSound()};r.onaudioend=()=>lg('audioend');
+  r.onstart=()=>{ev();lg('onstart');R.fails=0;R.ever=true;status('live');srChip();if(!R.audioTried&&$('saveAudio').checked){R.audioTried=true;startAudio()}};
+  r.onresult=e=>{ev();lg('result',[...e.results].slice(e.resultIndex).map(x=>(x.isFinal?'F:':'i:')+x[0].transcript.slice(0,30)).join(' | '));R.noSpeech=0;R.net=0;R.lastResult=Date.now();R.soundFirst=0;R.err='';srChip();$('srHelp').classList.add('hide');if(R.fixStage>=3)R.fixStage=2;let it='';
     for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i],t=x[0].transcript.trim();
       if(x.isFinal){if(done.get(i)===t)continue;done.set(i,t);let add=t;if(lastF&&add.startsWith(lastF))add=add.slice(lastF.length).trim();if(add){onFinal(add);lastF=t}}
       else it+=' '+x[0].transcript}
     it=it.trim();if(lastF&&it.startsWith(lastF))it=it.slice(lastF.length).trim();onInterim(it)};
-  r.onerror=e=>{ev();
-    if(e.error==='no-speech'||e.error==='aborted')return;
+  r.onerror=e=>{ev();lg('error',e.error+(e.message?' '+e.message:''));
+    if(e.error==='no-speech'){R.noSpeech=(R.noSpeech||0)+1;if(R.noSpeech>=3&&!R.soundSeen)deafHelp();return}
+    if(e.error==='aborted')return;
     R.err=e.error;srChip();
     if(e.error==='network'){R.net++;status(navigator.onLine?'retry':'offline');if(R.net===4)toast('اتصال به سرویس گفتار گوگل برقرار نمی‌شود. اینترنت را بررسی کنید یا با VPN امتحان کنید.',1);return}
     if(e.error==='audio-capture'){
@@ -252,11 +259,12 @@ function srStart(){
       stopAll(true);status('bad');toast(ERR['audio-capture']+'. اگر برنامهٔ جلسه روی همین گوشی است، میکروفون خودتان را در آن خاموش کنید.',1);return}
     if(e.error==='not-allowed'&&R.ever){R.needTap=true;status('tap');$('recLabel').textContent='برای ادامه یک بار دکمه را بزنید';buzz([80,60,80]);toast('تشخیص گفتار مکث کرد؛ برای ادامه یک بار دکمهٔ قرمز را بزنید.',1);return}
     stopAll(true);status('bad');toast((ERR[e.error]||e.error)+'. از «تنظیمات ← عیب‌یابی» علت را پیدا کنید.',1)};
-  r.onend=()=>{if(R.sr===r)R.sr=null;if(!R.on||R.paused||R.needTap)return;if(document.hidden){status('hidden');return}
+  r.onend=()=>{lg('end');if(R.sr===r)R.sr=null;if(!R.on||R.paused||R.needTap)return;if(document.hidden){status('hidden');return}
     if(L.int&&L.int.textContent.trim()){const t=L.int.textContent;L.int.textContent='';onFinal(t)}
     clearTimeout(R.restartT);R.restartT=setTimeout(srStart,R.net?Math.min(10000,1000*R.net):30)};
-  try{r.start();R.sr=r}catch(e){R.fails++;if(R.fails>5){stopAll(true);toast('تشخیص گفتار شروع نشد: '+(e.message||e.name),1);status('bad');return}clearTimeout(R.restartT);R.restartT=setTimeout(srStart,600)}
+  try{r.start();R.sr=r}catch(e){lg('start-throw',e.name+' '+e.message);R.fails++;if(R.fails>5){stopAll(true);toast('تشخیص گفتار شروع نشد: '+(e.message||e.name),1);status('bad');return}clearTimeout(R.restartT);R.restartT=setTimeout(srStart,600)}
 }
+function deafHelp(){if(R.fixStage>=4)return;R.fixStage=4;buzz(150);$('srHelpT').textContent='موتور گفتار روشن است ولی هیچ صدایی به آن نمی‌رسد (گزارش فنی: پیاپی no-speech بدون soundstart). یعنی میکروفون به موتور گفتار گوگل صدا نمی‌دهد. به‌ترتیب بررسی کنید:';$('srHelpL').innerHTML='<li><b>مجوز میکروفون برنامهٔ «Google»:</b> تنظیمات گوشی ← برنامه‌ها ← Google ← مجوزها ← میکروفون ← اجازه. تشخیص گفتار Chrome روی اندروید از این برنامه استفاده می‌کند، نه از خود Chrome.</li><li><b>برنامهٔ کلاس یا تماس باز است.</b> آن را کامل ببندید.</li><li><b>هدفون بلوتوث وصل است.</b> قطعش کنید.</li>';$('srHelp').classList.remove('hide')}
 function heardSound(){if(!R.soundFirst&&R.on&&!R.paused)R.soundFirst=Date.now()}
 function srChip(){const c=$('hSR');if(!R.on){c.classList.add('hide');return}c.classList.remove('hide');const s=c.lastElementChild;
   if(R.err==='network'||R.net>=2){c.className='hc bad';s.textContent='تبدیل به متن: سرور گوگل در دسترس نیست'}
@@ -294,7 +302,7 @@ function startNew(){
   begin();
 }
 function begin(){
-  Object.assign(R,{gotFinal:false,contUsed:false,single:false,soundFirst:0,lastResult:Date.now(),fixStage:0,err:'',on:true,paused:false,net:0,ever:false,needTap:false,audioTried:false,fails:0,parts:null,lastFinal:Date.now(),batWarned:false,lastTick:Date.now(),lastEvt:Date.now()});
+  Object.assign(R,{noSpeech:0,soundSeen:false,gotFinal:false,contUsed:false,single:false,soundFirst:0,lastResult:Date.now(),fixStage:0,err:'',on:true,paused:false,net:0,ever:false,needTap:false,audioTried:false,fails:0,parts:null,lastFinal:Date.now(),batWarned:false,lastTick:Date.now(),lastEvt:Date.now()});
   status('start');LS.set('gn_running',String(CUR.id));$('resume').classList.add('hide');
   R.t0=Date.now();srStart();R.tick=setInterval(tick,500);
   if($('keepAwake').checked)wakeOn();
@@ -780,13 +788,15 @@ $('rsAll').onclick=async()=>{if(R.on)return toast('اول ثبت جلسه را �
 
 /* ---------- diagnostics ---------- */
 function dItem(state,title,tip){const li=el('li',state),b=el('b',null,state==='ok'?'✓':state==='no'?'✕':'!'),s=el('span',null,title);if(tip)s.append(el('small',null,tip));li.append(b,s);$('diagList').append(li);return li}
-function srTest(onStart){return new Promise(res=>{if(!SR)return res({err:'unsupported'});let r,done=false,started=false;const fin=v=>{if(done)return;done=true;try{r.abort()}catch(e){}res(v)};
-  try{r=new SR();r.lang=curLang();r.interimResults=true;r.continuous=false;
-    r.onstart=()=>{started=true;onStart&&onStart()};
-    r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(' ').trim();if(t)fin({ok:true,text:t})};
-    r.onerror=e=>{if(e.error==='aborted')return;fin({err:e.error,started})};
-    r.onend=()=>fin(started?{err:'no-result',started}:{err:'timeout'});
-    r.start()}catch(e){fin({err:e.name+': '+e.message})}
+function srTest(onStart){return new Promise(res=>{if(!SR)return res({err:'unsupported',ev:[]});let r,done=false,started=false;const ev=[];const e_=(n,d)=>{ev.push(n);lg('test:'+n,d)};
+  const fin=v=>{if(done)return;done=true;try{r.abort()}catch(e){}v.ev=ev;res(v)};
+  try{r=new SR();r.lang=curLang();r.interimResults=true;r.continuous=false;e_('start',r.lang);
+    r.onstart=()=>{started=true;e_('onstart');onStart&&onStart()};
+    r.onaudiostart=()=>e_('audiostart');r.onsoundstart=()=>e_('soundstart');r.onspeechstart=()=>e_('speechstart');r.onaudioend=()=>e_('audioend');
+    r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(' ').trim();e_('result',t);if(t)fin({ok:true,text:t})};
+    r.onerror=e=>{e_('error:'+e.error);if(e.error==='aborted')return;fin({err:e.error,started})};
+    r.onend=()=>{e_('end');fin(started?{err:'no-result',started}:{err:'timeout'})};
+    r.start()}catch(e){e_('start-throw',e.name);fin({err:e.name+': '+e.message})}
   setTimeout(()=>fin(started?{err:'no-result',started}:{err:'timeout'}),12000)})}
 function runDiag(){
   if(R.on)return toast('اول ثبت جلسه را تمام کنید.',1);
@@ -801,7 +811,10 @@ function runDiag(){
     say=dItem('mid','در حال آماده شدن موتور گفتار…','آزمون تا ۱۲ ثانیه طول می‌کشد.');const r=await pending;say.remove();
     if(r.ok)dItem('ok','تبدیل به متن کار می‌کند','شنیده شد: «'+r.text+'»');
     else{const tip={'not-allowed':'مطمئن شوید صفحه در خود Chrome و با لینک https باز شده و مجوز میکروفون سایت «اجازه» است.','service-not-allowed':'برنامهٔ «Google» را نصب یا به‌روز و فعال کنید؛ در تنظیمات گوشی ← زبان و ورودی ← تشخیص گفتار، سرویس گوگل را انتخاب کنید. اگر درست است، با VPN امتحان کنید.','language-not-supported':'در برنامهٔ Google ← تنظیمات ← صدا، زبان فارسی را اضافه کنید.','network':'سرور گفتار گوگل در دسترس نیست؛ با VPN امتحان کنید.','audio-capture':'برنامهٔ دیگری میکروفون را گرفته است.','timeout':'موتور گفتار پاسخی نداد؛ صفحه را دوباره باز کنید.','no-result':'موتور روشن شد ولی متنی برنگشت. یا صدایتان به میکروفون نرسید (نزدیک‌تر و بلندتر بگویید)، یا ارتباط با سرور گفتار گوگل برقرار نیست؛ با VPN دوباره امتحان کنید. همچنین برنامهٔ «Google» را به‌روز کنید.'}[r.err]||'';
-      dItem('no',(r.started?'موتور گفتار روشن شد ولی تبدیل به متن انجام نشد (':'موتور گفتار شروع نشد (')+(ERR[r.err]||r.err)+')',tip+' [کد: '+r.err+']')}
+      const has=k=>r.ev.includes(k);let why=tip;
+      if(r.started&&!has('soundstart')&&!has('speechstart')&&(r.err==='no-speech'||r.err==='no-result'))why='موتور گفتار روشن شد ولی هیچ صدایی به آن نرسید. تشخیص گفتار Chrome روی اندروید از برنامهٔ «Google» استفاده می‌کند: تنظیمات گوشی ← برنامه‌ها ← Google ← مجوزها ← میکروفون ← «اجازه». برنامهٔ کلاس/تماس را ببندید و بلوتوث را قطع کنید.';
+      else if(has('speechstart')&&!has('result'))why='صدای شما به موتور رسید ولی متنی برنگشت؛ یعنی سرور گفتار گوگل پاسخ نمی‌دهد. با VPN دوباره امتحان کنید و برنامهٔ «Google» را به‌روز کنید.';
+      dItem('no',(r.started?'موتور گفتار روشن شد ولی تبدیل به متن انجام نشد (':'موتور گفتار شروع نشد (')+(ERR[r.err]||r.err)+')',why+' [کد: '+r.err+'] [رویدادها: '+r.ev.join(' ← ')+']')}
     try{const ms=await navigator.mediaDevices.getUserMedia({audio:true}),ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();ac.createMediaStreamSource(ms).connect(an);
       const lab=ms.getAudioTracks()[0]?.label||'';const mt=dItem('mid','آزمون میکروفون: اکنون ۴ ثانیه بلند صحبت کنید…',lab?'میکروفون: '+lab:'');
       const buf=new Float32Array(an.fftSize);let pk=0;const t0=Date.now();
@@ -811,7 +824,7 @@ function runDiag(){
     }catch(e){dItem('no','دسترسی مستقیم به میکروفون ممکن نشد ('+e.name+')',e.name==='NotAllowedError'?'تنظیمات گوشی ← برنامه‌ها ← Chrome ← مجوزها ← میکروفون.':e.name==='NotReadableError'?'برنامهٔ دیگری میکروفون را در اختیار دارد.':'')}
   })();
 }
-$('btnDiag').onclick=runDiag;$('diagAgain').onclick=runDiag;
+$('btnDiag').onclick=runDiag;$('diagAgain').onclick=runDiag;$('diagCopy').onclick=()=>copy(logText(),'گزارش فنی کپی شد؛ آن را در گفتگو بفرستید.');
 
 /* ---------- migration from ClassNegar ---------- */
 async function migrate(){
